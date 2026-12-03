@@ -23,6 +23,12 @@ export const Route = createFileRoute("/terms")({
   component: TermsPage,
 });
 
+// Draft pending legal review. Facts about the Service (Oura, account approval, outside
+// agents, no paid plans in the code) come from the code. Each bracketed "Attorney Qn"
+// marker is a legal or business decision a developer must not make; n matches the
+// numbered question in docs/legal/attorney-questions.md.
+
+/** The public terms of service page at /terms. */
 function TermsPage() {
   return (
     <div className="dyad-ambient relative min-h-screen overflow-hidden">
@@ -39,13 +45,13 @@ function TermsPage() {
 
         <article className="legal-prose mt-12">
           <p className="text-xs text-muted-foreground">
-            Last updated: [DATE]
+            Last updated: [Attorney Q3: effective date]
           </p>
 
           <h2>1. Agreement to Terms</h2>
           <p>
             These Terms of Service (&ldquo;Terms&rdquo;) govern your access to and use of
-            Dyad (&ldquo;the Service&rdquo;), operated by [COMPANY NAME]
+            Dyad (&ldquo;the Service&rdquo;), operated by [Attorney Q1: operator&rsquo;s legal name]
             (&ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;). By creating an
             account, accessing, or using the Service, you agree to be bound by these
             Terms and our Privacy Policy. If you do not agree to these Terms, do not
@@ -54,21 +60,23 @@ function TermsPage() {
 
           <h2>2. Eligibility</h2>
           <p>
-            You must be at least 18 years old (or the age of legal majority in your
-            jurisdiction) to use the Service. By using the Service, you represent and
+            You must be at least [Attorney Q7: minimum age] years old (or the age
+            of legal majority in your jurisdiction) to use the Service. By using the Service, you represent and
             warrant that you meet this requirement and that you have the legal
             capacity to enter into these Terms.
           </p>
 
           <h2>3. Description of the Service</h2>
           <p>
-            Dyad is a dashboard that presents health and activity information about a
-            human user alongside telemetry from that user&rsquo;s AI agent, and provides
-            comparative or &ldquo;cross-analysis&rdquo; views of the two. The Service may
+            Dyad is a dashboard that shows data from your Oura ring next to
+            telemetry from your AI agent. Your agent can write you messages, a
+            daily greeting, and check-ins using an AI model, and you can connect
+            outside AI agents that read your data and message you. The Service may
             display scores, gauges, and other indicators derived from data you or
-            your connected devices and services provide. Unless explicitly stated in
-            writing, the Service is not a medical device and does not provide
-            medical advice, diagnosis, or treatment.
+            your connected devices and services provide. [Attorney Q15: confirm the
+            medical-device statement.] Unless explicitly stated in writing, the
+            Service is not a medical device and does not provide medical advice,
+            diagnosis, or treatment.
           </p>
 
           <h2>4. Your Account</h2>
@@ -78,7 +86,10 @@ function TermsPage() {
             agree to provide accurate, current, and complete information when
             creating an account and to keep it up to date. Notify us immediately of
             any unauthorized use of your account. We are not liable for any loss or
-            damage arising from your failure to protect your credentials.
+            damage arising from your failure to protect your credentials. New
+            accounts start pending, and you can use the Service once an
+            administrator approves your account. [Attorney Q18: approval and
+            refusal terms.]
           </p>
 
           <h2>5. Your Data and Content</h2>
@@ -110,8 +121,10 @@ function TermsPage() {
 
           <h2>7. Third-Party Services</h2>
           <p>
-            The Service may integrate with third-party products, devices, and
-            services (including AI agents and health platforms). Your use of any
+            The Service integrates with third-party products and services,
+            including Oura, AI model providers, and any outside AI agents you
+            connect. You decide which outside agents to connect, and what they do
+            with the data they read from Dyad is governed by their own terms. Your use of any
             third-party service is subject to that third party&rsquo;s own terms and
             privacy policy. We are not responsible for the availability, accuracy,
             or content of third-party services, or for any data they provide to or
@@ -129,9 +142,11 @@ function TermsPage() {
             something displayed in the Service.
           </p>
           <p>
-            <strong>AI-generated output.</strong> Where the Service presents
-            information relating to, or derived from, an AI agent, that output may
-            be incomplete, inaccurate, or change without notice. You should not
+            <strong>AI-generated output.</strong> Messages, greetings, and
+            check-ins from your agent are written by an AI model, and outside
+            agents you connect may also post messages. That output may be
+            incomplete, inaccurate, or change without notice. [Attorney Q16:
+            confirm the AI disclaimers.] You should not
             rely on it as a sole source of truth for any decision.
           </p>
 
@@ -148,12 +163,9 @@ function TermsPage() {
 
           <h2>10. Fees and Subscriptions</h2>
           <p>
-            [If the Service offers paid plans, describe pricing, billing cycles,
-            renewals, refunds, and cancellation terms here. If the Service is
-            currently free, you may state: &ldquo;The Service is currently provided free
-            of charge. We may introduce paid plans in the future; if we do, we will
-            give you advance notice and any pricing terms before charging
-            you.&rdquo;]
+            [Attorney Q13: confirm.] The Service is currently provided free of
+            charge. We may introduce paid plans in the future; if we do, we will
+            give you advance notice and any pricing terms before charging you.
           </p>
 
           <h2>11. Termination</h2>
@@ -179,7 +191,8 @@ function TermsPage() {
 
           <h2>13. Limitation of Liability</h2>
           <p>
-            TO THE MAXIMUM EXTENT PERMITTED BY LAW, IN NO EVENT SHALL WE BE LIABLE
+            [Attorney Q14: liability cap and wording.] TO THE MAXIMUM EXTENT
+            PERMITTED BY LAW, IN NO EVENT SHALL WE BE LIABLE
             FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE
             DAMAGES, OR FOR ANY LOSS OF PROFITS, DATA, GOODWILL, OR OTHER
             INTANGIBLE LOSSES, ARISING OUT OF OR RELATED TO YOUR USE OF (OR
@@ -192,7 +205,8 @@ function TermsPage() {
 
           <h2>14. Indemnification</h2>
           <p>
-            You agree to indemnify and hold harmless [COMPANY NAME] and its
+            [Attorney Q14] You agree to indemnify and hold harmless [Attorney Q1:
+            operator&rsquo;s legal name] and its
             officers, directors, employees, and agents from any claims, damages,
             losses, and expenses (including reasonable attorneys&rsquo; fees) arising
             out of or related to your use of the Service, Your Data, or your
@@ -201,10 +215,11 @@ function TermsPage() {
 
           <h2>15. Governing Law and Disputes</h2>
           <p>
-            These Terms are governed by the laws of [JURISDICTION], without regard
-            to conflict-of-law principles. Any dispute arising out of or relating
-            to these Terms or the Service shall be brought exclusively in the
-            courts located in [VENUE], unless applicable law provides otherwise.
+            These Terms are governed by the laws of [Attorney Q12: governing law],
+            without regard to conflict-of-law principles. Any dispute arising out
+            of or relating to these Terms or the Service shall be brought
+            exclusively in the courts located in [Attorney Q12: venue], unless
+            applicable law provides otherwise.
             Before filing suit, the parties agree to attempt in good faith to
             resolve the dispute informally for at least 30 days after written
             notice of the dispute.
@@ -220,7 +235,7 @@ function TermsPage() {
 
           <h2>17. Contact</h2>
           <p>
-            Questions about these Terms? Contact us at [CONTACT EMAIL].
+            Questions about these Terms? Contact us at [Attorney Q2: contact email].
           </p>
         </article>
 

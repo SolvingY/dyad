@@ -14,6 +14,7 @@ Where each kind of note lives. Add a line here when you add a doc.
 ## Project docs
 
 - [Build brief](build-brief.md): the original brief the app was built from (moved here from the README).
+- [Attorney questions](legal/attorney-questions.md): the open legal decisions in the privacy policy and terms, numbered to match the `[Attorney Qn]` markers on those pages.
 
 ## Operations
 
@@ -25,5 +26,6 @@ See [decisions/](decisions/README.md).
 
 ## Change records (newest first)
 
+- [Privacy and terms drafts](changes/2026-12-03-privacy-terms-facts.md): the pages describe the data and providers the code uses, open legal decisions are numbered for an attorney.
 - [WCAG 2.1 AA on public pages](changes/2026-11-02-wcag-21-aa-public-pages.md): skip link, landmarks and headings, labelled and announced sign-in forms, a pause control for the landing motion.
 - [Solving Y? repo standard](changes/2026-10-28-repo-standard.md): change records, simple scope, no Claude attribution, no Lovable branding.
